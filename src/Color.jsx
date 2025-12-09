@@ -1,9 +1,20 @@
 import React from 'react';
 
-const Colors=()=>{
+const Colors=({data})=>{
     return(
         <>
-            <h1>This is Colors component</h1>
+            {
+            data && data.map((d)=>{
+                return(
+                    <div className="card" key={d.id} style={{background:d.color}}>
+                    <div className="container">
+                        <h4><b>{d.name}</b></h4>
+                        <p>{d.color}</p>
+                    </div>
+                    </div>
+                )
+            })
+        }
         </>
     )
 }
